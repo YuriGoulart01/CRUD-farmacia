@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Produto } from "../../produto/entities/produto.entity";
 
 @Entity({ name: 'tb_categoria' })
 export class Categoria {
@@ -11,4 +12,7 @@ export class Categoria {
 
   @Column({ length: 255 })
   descricao: string;
+
+  @OneToMany( () => Produto, produto => produto.categoria)
+  produto: Produto[];
 }
