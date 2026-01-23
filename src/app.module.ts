@@ -3,6 +3,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CategoriaModule } from './categoria/categoria.module';
+import { ProdutoModule } from './produto/produto.module';
 
 @Module({
   imports: [
@@ -11,12 +12,13 @@ import { CategoriaModule } from './categoria/categoria.module';
     host: 'localhost',
     port: 3306,
     username: 'root',
-    password: 'senha',
-    database: 'db_farmacia',
+    password: 'root',
+    database: 'db_farmacia_bem_estar',
     autoLoadEntities: true,
     synchronize: true,
   }),
   CategoriaModule,
+  ProdutoModule
 ],
   controllers: [AppController],
   providers: [AppService],
